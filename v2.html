@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Black Hole V2 – Realistic</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+    canvas { display: block; }
+    #info {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      color: rgba(200,200,200,0.85);
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 13px;
+      pointer-events: none;
+      text-shadow: 0 0 6px #000;
+      line-height: 1.7;
+    }
+    #info a {
+      color: rgba(180,160,120,0.8);
+      pointer-events: auto;
+      text-decoration: none;
+    }
+    #info a:hover { text-decoration: underline; }
+    #controls {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 16px;
+      z-index: 10;
+    }
+    #controls label {
+      color: #aaa;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    #controls input[type="range"] {
+      width: 120px;
+      accent-color: #e8a030;
+    }
+  </style>
+</head>
+<body>
+  <div id="info">
+    Black Hole V2 – Realistic Simulation<br>
+    Drag: Rotate / Scroll: Zoom<br>
+    <a href="/">← V1 (Original)</a>
+  </div>
+  <div id="controls">
+    <label>
+      Inclination
+      <input type="range" id="inclination" min="5" max="85" value="85" step="1">
+    </label>
+    <label>
+      Disk Temp
+      <input type="range" id="diskTemp" min="0.3" max="2.0" value="1.15" step="0.05">
+    </label>
+    <label>
+      Spin
+      <input type="range" id="spin" min="0.0" max="0.998" value="0.0" step="0.01">
+    </label>
+  </div>
+  <script type="module" src="/src/v2/main.js"></script>
+</body>
+</html>
