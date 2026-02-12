@@ -6,7 +6,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
-        v2: resolve(__dirname, 'v2.html'),
+        'blackhole-v1': resolve(__dirname, 'blackhole-v1.html'),
+        'blackhole-v2': resolve(__dirname, 'blackhole-v2.html'),
       },
     },
   },

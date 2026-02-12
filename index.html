@@ -3,30 +3,103 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Black Hole – Three.js</title>
+  <title>Three.js Demos</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
-    canvas { display: block; }
-    #info {
-      position: absolute;
-      top: 16px;
-      left: 16px;
-      color: #aaa;
+    html, body {
+      width: 100%; height: 100%;
+      background: #0a0a0f;
+      color: #ccc;
       font-family: 'Segoe UI', sans-serif;
-      font-size: 13px;
-      pointer-events: none;
-      text-shadow: 0 0 4px #000;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 24px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 300;
+      color: #fff;
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #666;
+      margin-bottom: 48px;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .demo-card {
+      background: #14141c;
+      border: 1px solid #222;
+      border-radius: 12px;
+      padding: 28px 24px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+      display: block;
+    }
+
+    .demo-card:hover {
+      border-color: #e8a030;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(232, 160, 48, 0.08);
+    }
+
+    .demo-card .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #e8a030;
+      background: rgba(232, 160, 48, 0.1);
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    .demo-card h2 {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #eee;
+      margin-bottom: 8px;
+    }
+
+    .demo-card p {
+      font-size: 0.85rem;
+      color: #888;
       line-height: 1.6;
     }
   </style>
 </head>
 <body>
-  <div id="info">
-    Black Hole Simulation (V1)<br>
-    Scroll: Zoom / Drag: Rotate<br>
-    <a href="/v2.html" style="color:rgba(180,160,120,0.8);pointer-events:auto;text-decoration:none;">→ V2 (Realistic)</a>
+  <div class="container">
+    <h1>Three.js Demos</h1>
+    <p class="subtitle">インタラクティブな 3D シミュレーション集</p>
+
+    <div class="demo-grid">
+      <a class="demo-card" href="/blackhole-v1.html">
+        <span class="tag">Black Hole</span>
+        <h2>ブラックホール V1</h2>
+        <p>レイマーチングによるブラックホールシミュレーション。降着円盤と重力レンズ効果を表現。</p>
+      </a>
+
+      <a class="demo-card" href="/blackhole-v2.html">
+        <span class="tag">Black Hole</span>
+        <h2>ブラックホール V2 – Realistic</h2>
+        <p>フルスクリーンレイトレーシングによるリアルなブラックホール。傾き・温度・スピンをリアルタイム調整可能。</p>
+      </a>
+    </div>
   </div>
-  <script type="module" src="/src/main.js"></script>
 </body>
 </html>
