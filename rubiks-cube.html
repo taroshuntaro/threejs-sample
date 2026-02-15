@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rubik's Cube – Three.js</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #1a1a2e; }
+    canvas { display: block; }
+
+    #info {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      color: #aaa;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 13px;
+      pointer-events: none;
+      text-shadow: 0 0 4px rgba(0,0,0,0.8);
+      line-height: 1.6;
+    }
+    #info a {
+      color: rgba(180, 160, 120, 0.8);
+      pointer-events: auto;
+      text-decoration: none;
+    }
+    #info a:hover { color: #e8a030; }
+
+    #moveCounter {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      color: #666;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 13px;
+      text-align: right;
+      text-shadow: 0 0 4px rgba(0,0,0,0.8);
+    }
+    #moveCounter span {
+      display: block;
+      color: #e8a030;
+      font-size: 28px;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+    }
+
+    #controls {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 520px;
+      padding: 0 12px;
+    }
+
+    .btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #ccc;
+      font-family: 'Segoe UI', monospace;
+      font-size: 13px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .btn:hover {
+      background: rgba(255,255,255,0.18);
+      border-color: rgba(255,255,255,0.35);
+      color: #fff;
+    }
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    .btn-action {
+      background: rgba(232, 160, 48, 0.15);
+      border-color: rgba(232, 160, 48, 0.35);
+      color: #e8a030;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .btn-action:hover {
+      background: rgba(232, 160, 48, 0.28);
+      border-color: rgba(232, 160, 48, 0.5);
+    }
+
+    .btn-sep {
+      width: 8px;
+      flex-shrink: 0;
+    }
+
+    #solvedMsg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      background: rgba(0, 0, 0, 0.85);
+      border: 1px solid rgba(232, 160, 48, 0.5);
+      border-radius: 16px;
+      padding: 32px 48px;
+      text-align: center;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s, transform 0.4s;
+    }
+    #solvedMsg.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      pointer-events: auto;
+    }
+    #solvedMsg h2 {
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: #e8a030;
+      margin-bottom: 8px;
+    }
+    #solvedMsg p {
+      font-size: 0.9rem;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <div id="info">
+    Rubik's Cube Simulation<br>
+    左ドラッグ(キューブ上): 面を回転<br>
+    左ドラッグ(空白): 視点回転 / スクロール: ズーム<br>
+    キー: U D R L F B (Shift: 逆回転)<br>
+    <a href="/">← トップに戻る</a>
+  </div>
+
+  <div id="moveCounter">
+    MOVES
+    <span id="moves">0</span>
+  </div>
+
+  <div id="controls">
+    <button class="btn" data-move="U">U</button>
+    <button class="btn" data-move="U'">U'</button>
+    <button class="btn" data-move="D">D</button>
+    <button class="btn" data-move="D'">D'</button>
+    <div class="btn-sep"></div>
+    <button class="btn" data-move="R">R</button>
+    <button class="btn" data-move="R'">R'</button>
+    <button class="btn" data-move="L">L</button>
+    <button class="btn" data-move="L'">L'</button>
+    <div class="btn-sep"></div>
+    <button class="btn" data-move="F">F</button>
+    <button class="btn" data-move="F'">F'</button>
+    <button class="btn" data-move="B">B</button>
+    <button class="btn" data-move="B'">B'</button>
+    <div class="btn-sep"></div>
+    <button class="btn btn-action" id="shuffleBtn">🔀 シャッフル</button>
+    <button class="btn btn-action" id="resetBtn">↺ リセット</button>
+  </div>
+
+  <div id="solvedMsg">
+    <h2>🎉 Complete!</h2>
+    <p>おめでとうございます！キューブが完成しました。</p>
+  </div>
+
+  <script type="module" src="/src/rubiks-cube/main.js"></script>
+</body>
+</html>

@@ -8,6 +8,7 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         'blackhole-v1': resolve(__dirname, 'blackhole-v1.html'),
         'blackhole-v2': resolve(__dirname, 'blackhole-v2.html'),
+        'rubiks-cube': resolve(__dirname, 'rubiks-cube.html'),
       },
     },
   },
