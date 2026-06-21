@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Black Hole V3 – Cinematic</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+    canvas { display: block; }
+
+    #info {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      color: rgba(210,210,215,0.85);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 13px;
+      pointer-events: none;
+      text-shadow: 0 0 8px #000;
+      line-height: 1.7;
+      z-index: 10;
+    }
+    #info b { color: #ffd9a0; font-weight: 600; letter-spacing: 0.3px; }
+    #info a {
+      color: rgba(200,175,130,0.85);
+      pointer-events: auto;
+      text-decoration: none;
+    }
+    #info a:hover { text-decoration: underline; color: #ffd9a0; }
+
+    #panel {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      padding: 14px 22px;
+      background: rgba(12,12,18,0.55);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 10;
+    }
+    #panel label {
+      color: #b8b8c0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    #panel input[type="range"] {
+      width: 110px;
+      accent-color: #e8a030;
+      cursor: pointer;
+    }
+    #panel select {
+      background: rgba(255,255,255,0.06);
+      color: #e0e0e0;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 6px;
+      padding: 3px 6px;
+      font-size: 12px;
+    }
+    #autoRotate {
+      background: rgba(255,255,255,0.06);
+      color: #b8b8c0;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 11px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      align-self: flex-end;
+      transition: all 0.2s;
+    }
+    #autoRotate.active { color: #ffd9a0; border-color: rgba(232,160,48,0.6); background: rgba(232,160,48,0.12); }
+  </style>
+</head>
+<body>
+  <div id="info">
+    <b>Black Hole V3 — Cinematic</b><br>
+    RK4 geodesics · volumetric disk · HDR bloom<br>
+    Drag: Rotate / Scroll: Zoom<br>
+    <a href="/blackhole-v2.html">← V2</a> &nbsp;·&nbsp;
+    <a href="/">トップ</a>
+  </div>
+
+  <div id="panel">
+    <label>Inclination
+      <input type="range" id="inclination" min="5" max="88" value="80" step="1">
+    </label>
+    <label>Disk&nbsp;Temp
+      <input type="range" id="diskTemp" min="0.4" max="2.2" value="1.15" step="0.05">
+    </label>
+    <label>Spin
+      <input type="range" id="spin" min="0.0" max="0.998" value="0.0" step="0.01">
+    </label>
+    <label>Exposure
+      <input type="range" id="exposure" min="0.4" max="2.5" value="1.0" step="0.05">
+    </label>
+    <label>Bloom
+      <input type="range" id="bloom" min="0.0" max="2.0" value="0.9" step="0.05">
+    </label>
+    <label>Quality
+      <select id="quality">
+        <option value="200">Low</option>
+        <option value="300" selected>Medium</option>
+        <option value="420">High</option>
+      </select>
+    </label>
+    <button id="autoRotate" class="active">Auto&nbsp;Rotate</button>
+  </div>
+
+  <script type="module" src="/src/blackhole-v3/main.js"></script>
+</body>
+</html>
